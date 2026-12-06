@@ -17,7 +17,7 @@ export default defineConfig({
       junit: "./reports/test-results.xml",
     },
     coverage: {
-      reporter: ["text", "json-summary"],
+      reporter: ["text", "json-summary", "json"],
       reportsDirectory: "./coverage",
     },
   },
