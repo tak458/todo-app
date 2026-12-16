@@ -19,7 +19,7 @@
   "devDependencies": {
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
-    "tsx": "4.23.15",
+    "tsx": "4.23.16",
     "turbo": "2.11.14"
   },
   "packageManager": "npm@12.2.3"
