@@ -17,10 +17,10 @@
     "test:ci": "turbo test:ci"
   },
   "devDependencies": {
-    "oxfmt": "0.82.0",
-    "oxlint": "1.97.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "tsx": "4.23.16",
-    "turbo": "2.11.14"
+    "turbo": "2.11.17"
   },
   "packageManager": "npm@12.2.3"
 }
