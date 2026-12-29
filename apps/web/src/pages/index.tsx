@@ -6,6 +6,7 @@ import { DataImport } from "@/components/DataImport";
 import { Layout } from "@/components/globals/Layout";
 import { TaskAddDialog } from "@/components/TaskAddDialog";
 import { TaskDeleteDialog } from "@/components/TaskDeleteDialog";
+import { DependencyGraph } from "@/components/TaskDependencies";
 import { TaskEditDialog } from "@/components/TaskEditDialog";
 import { TreeViewRecursive } from "@/components/TreeViewRecursive";
 import { useAppSelector } from "@/hooks/toolkit";
@@ -160,6 +161,7 @@ export default function Home() {
                     </Accordion>
                   )}
                 />
+                <DependencyGraph tasks={tasks} />
               </CardContent>
             </Card>
             {openAdd && <TaskAddDialog open={openAdd} setOpen={setOpenAdd} parentId={id} />}

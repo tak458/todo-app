@@ -1,4 +1,5 @@
 import { MarkdownEditor } from "@/components/MarkdownEditor";
+import { PrerequisiteField } from "@/components/TaskDependencies";
 import { ErrorFallback } from "@/components/globals/ErrorFallback";
 import { RhfMuiCheckbox } from "@/components/rhf-mui/RhfMuiCheckbox";
 import { RhfMuiTextField } from "@/components/rhf-mui/RhfMuiTextField";
@@ -61,6 +62,13 @@ export const TaskAddDialog: FC<TaskAddDialogProps> = (props) => {
             <Grid container spacing={2} sx={{ marginTop: 1 }}>
               <Grid size={12}>
                 <RhfMuiTextField name="name" label="タスク名" control={control} fullWidth />
+              </Grid>
+              <Grid size={12}>
+                <Controller
+                  name="dependsOn"
+                  control={control}
+                  render={({ field }) => <PrerequisiteField value={field.value} onChange={field.onChange} />}
+                />
               </Grid>
               <Grid size={12}>
                 <Controller

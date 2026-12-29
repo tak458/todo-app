@@ -44,8 +44,17 @@ export const tasks = createSlice({
         id: parent.id,
         changes: { ...parent, children: [...parent.children.filter((child) => child !== model.result)] },
       });
-      // 自エンティティを削除
-      tasksAdapter.removeMany(state, [model.result]);
+      // 非表示の完了タスクも含め、削除するサブツリーへの依存を解除する
+      const removed = new Set<string>([model.result]);
+      for (const id of removed) {
+        for (const child of state.entities[id]?.children ?? []) removed.add(child);
+      }
+      for (const task of Object.values(state.entities)) {
+        if (task.dependsOn?.some((id) => removed.has(id))) {
+          task.dependsOn = task.dependsOn.filter((id) => !removed.has(id));
+        }
+      }
+      tasksAdapter.removeMany(state, [...removed]);
     },
     removeAll(state) {
       tasksAdapter.removeAll(state);

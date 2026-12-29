@@ -15,6 +15,8 @@ export type Task = {
   estimatedTime?: number;
   /** 実績時間（時間） */
   actualTime?: number;
+  /** 先行タスクのID */
+  dependsOn?: string[];
   /** 子タスク */
   children: Task[];
 };

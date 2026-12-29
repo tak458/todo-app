@@ -8,6 +8,7 @@ export const taskFormSchema = z.object({
   name: z.string().min(1, { message: "Required" }).default(""),
   note: z.string().default(""),
   actualTime: z.string().default(""),
+  dependsOn: z.array(z.string()).optional(),
   estimatedTime: z.string().default(""),
   completedAt: z.boolean().default(false),
   startedAt: z.string().default(""),
